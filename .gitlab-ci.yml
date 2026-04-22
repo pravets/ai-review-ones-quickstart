@@ -1,0 +1,177 @@
+stages:
+  - review
+
+.ai-review-ones:
+  tags: [ ai-review ]
+  when: manual
+  stage: review
+  image: nikitafilonov/ai-review:latest
+  rules:
+    - if: '$CI_MERGE_REQUEST_IID'
+      changes:
+        - src/**/*.bsl
+        - src/**/*.mdo
+        - src/**/*.txt
+  script:
+    - ai-review run
+  variables:
+    GIT_DEPTH: 0
+
+    VCS__PIPELINE__PROJECT_ID: ${CI_PROJECT_ID}
+    VCS__PIPELINE__MERGE_REQUEST_ID: ${CI_MERGE_REQUEST_IID}
+
+    VCS__HTTP_CLIENT__TIMEOUT: 120
+    VCS__HTTP_CLIENT__API_URL: ${CI_SERVER_URL}
+    VCS__HTTP_CLIENT__API_TOKEN: ${AI_REVIEW_GITLAB_TOKEN}    
+
+    LLM__PROVIDER: ${AI_REVIEW_API_PROVIDER}
+    LLM__HTTP_CLIENT__API_URL: ${AI_REVIEW_API_URL}
+    LLM__HTTP_CLIENT__API_TOKEN: ${AI_REVIEW_API_TOKEN}
+    LLM__META__MODEL: ${AI_REVIEW_MODEL}
+
+    REVIEW__INLINE_COMMENT_FALLBACK: "true"
+
+    LOGGER__LEVEL: "INFO"
+    LOGGER__FORMAT: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {extra[logger_name]} | {message}"
+
+    ARTIFACTS__LLM_DIR: "./build/ai-review/ones/llm"
+    ARTIFACTS__VCS_DIR: "./build/ai-review/ones/vcs"
+    ARTIFACTS__LLM_ENABLED: "true"
+    ARTIFACTS__VCS_ENABLED: "true"
+
+    AI_REVIEW_CONFIG_FILE_YAML: .ai-review-ones.yaml
+
+  allow_failure: true
+
+  artifacts:
+    paths:
+      - "$PWD/build/ai-review/ones/"
+    untracked: false
+    when: always
+    expire_in: 36h
+
+.ai-review-docs:
+  tags: [ ai-review ]
+  when: manual
+  stage: review
+  image: nikitafilonov/ai-review:latest
+  rules:
+    - if: '$CI_MERGE_REQUEST_IID'
+      changes:
+        - docs/**/*.md
+        - docs/**/*.mts
+  script:
+    - ai-review run
+  variables:
+    GIT_DEPTH: 0
+
+    VCS__PIPELINE__PROJECT_ID: ${CI_PROJECT_ID}
+    VCS__PIPELINE__MERGE_REQUEST_ID: ${CI_MERGE_REQUEST_IID}
+
+    VCS__HTTP_CLIENT__TIMEOUT: 120
+    VCS__HTTP_CLIENT__API_URL: ${CI_SERVER_URL}
+    VCS__HTTP_CLIENT__API_TOKEN: ${AI_REVIEW_GITLAB_TOKEN}    
+
+    LLM__PROVIDER: ${AI_REVIEW_API_PROVIDER}
+    LLM__HTTP_CLIENT__API_URL: ${AI_REVIEW_API_URL}
+    LLM__HTTP_CLIENT__API_TOKEN: ${AI_REVIEW_API_TOKEN}
+    LLM__META__MODEL: ${AI_REVIEW_MODEL}
+
+    REVIEW__INLINE_COMMENT_FALLBACK: "true"
+
+    LOGGER__LEVEL: "INFO"
+    LOGGER__FORMAT: "{time:YYYY-MM-DD HH:mm:ss} | {level} | {extra[logger_name]} | {message}"
+
+    ARTIFACTS__LLM_DIR: "./build/ai-review/docs/llm"
+    ARTIFACTS__VCS_DIR: "./build/ai-review/docs/vcs"
+    ARTIFACTS__LLM_ENABLED: "true"
+    ARTIFACTS__VCS_ENABLED: "true"
+
+    AI_REVIEW_CONFIG_FILE_YAML: .ai-review-docs.yaml
+
+  allow_failure: true
+
+  artifacts:
+    paths:
+      - "$PWD/build/ai-review/docs/"
+    untracked: false
+    when: always
+    expire_in: 36h
+
+# ones review
+ai-review-ones-run:
+  extends: .ai-review-ones
+  
+ai-review-ones-inline:
+  script:
+    - ai-review run-inline
+  extends: .ai-review-ones
+
+ai-review-ones-context:
+  script:
+    - ai-review run-context
+  extends: .ai-review-ones
+
+ai-review-ones-summary:
+  script:
+    - ai-review run-summary
+  extends: .ai-review-ones
+
+ai-review-ones-inline-reply:
+  script:
+    - ai-review run-inline-reply
+  extends: .ai-review-ones
+
+ai-review-ones-summary-reply:
+  script:
+    - ai-review run-summary-reply
+  extends: .ai-review-ones
+
+ai-review-ones-clear-inline:
+  script:
+    - ai-review clear-inline
+  extends: .ai-review-ones
+
+ai-review-ones-clear-summary:
+  script:
+    - ai-review clear-summary
+  extends: .ai-review-ones
+
+# docs review
+ai-review-docs-run:
+  extends: .ai-review-docs
+
+ai-review-docs-inline:
+  script:
+    - ai-review run-inline
+  extends: .ai-review-docs
+
+ai-review-docs-context:
+  script:
+    - ai-review run-context
+  extends: .ai-review-docs
+
+ai-review-docs-summary:
+  script:
+    - ai-review run-summary
+  extends: .ai-review-docs
+
+ai-review-docs-inline-reply:
+  script:
+    - ai-review run-inline-reply
+  extends: .ai-review-docs
+
+ai-review-docs-summary-reply:
+  script:
+    - ai-review run-summary-reply
+  extends: .ai-review-docs
+
+ai-review-docs-clear-inline:
+  script:
+    - ai-review clear-inline
+  extends: .ai-review-docs
+
+ai-review-docs-clear-summary:
+  script:
+    - ai-review clear-summary
+  extends: .ai-review-docs

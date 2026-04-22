@@ -1,0 +1,27 @@
+# ===============================
+# 📊 Pricing per 1 token (USD)
+# ===============================
+# NOTE:
+# - Prices are per 1 token and can change over time.
+# - For the latest OpenAI and Anthropic pricing, see:
+#   - https://openai.com/api/pricing
+#   - https://www.anthropic.com/pricing
+# - For OpenRouter models, prices vary by provider: https://openrouter.ai
+
+# cloud.ru
+Qwen/Qwen3-Coder-480B-A35B-Instruct:
+  input: 0.64e-6
+  output: 1.27e-6
+
+# openrouter
+z-ai/glm-5:
+  input: 0.30e-6
+  output: 2.55e-6
+
+anthropic/claude-sonnet-4.6:
+  input: 3.00e-6
+  output: 15.00e-6
+
+anthropic/claude-sonnet-4.5:
+  input: 3.00e-6
+  output: 15.00e-6

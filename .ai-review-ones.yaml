@@ -1,0 +1,73 @@
+llm:
+  pricing_file: ai-review/pricing.yaml
+  meta:
+    max_tokens: 80000
+    temperature: 0.3
+
+  http_client:
+    timeout: 120
+
+vcs:
+  provider: GITLAB
+  http_client:
+    timeout: 120
+
+logger:
+  level: INFO
+
+artifacts:
+  llm_dir: ./build/ai-review/ones/llm
+  vcs_dir: ./build/ai-review/ones/vcs
+  llm_enabled: true
+  vcs_enabled: true
+
+prompt:
+  include_inline_system_prompts: true
+  system_inline_prompt_files:
+    - ai-review/prompts/common/system/inline.md
+
+  include_context_system_prompts: true
+  system_context_prompt_files:
+    - ai-review/prompts/common/system/context.md
+
+  include_summary_system_prompts: true
+  system_summary_prompt_files:
+    - ai-review/prompts/common/system/summary.md
+
+  summary_prompt_files:
+    - ai-review/prompts/ones/tasks/title-review.md
+    - ai-review/prompts/ones/tasks/description-review.md
+  
+  include_agent_system_prompts: true
+
+review:
+  mode: FULL_FILE_DIFF
+  inline_tag: "#ai-review-ones-inline"
+  inline_reply_tag: "#ai-review-ones-inline-reply"
+  inline_fallback_tag: "#ai-review-ones-inline-fallback"
+  summary_tag: "#ai-review-ones-summary"
+  summary_reply_tag: "#ai-review-ones-summary-reply"
+  
+  allow_changes: [
+    "src/*"
+  ]
+  ignore_changes: [
+    "tests/yaxunit/cfe.yaxunit.yafm/*",
+    "tests/yaxunit/cfe.yaxunit/*",
+    "src/cf/src/CommonModules/МФ*",
+    "src/cf/src/CommonModules/МодификацияФорм/*"
+    ]
+
+agent:
+  enabled: false
+  max_iterations: 5
+  allow_commands:
+    - "^ls(?:\\s+.*)?$"
+    - "^cat(?:\\s+.*)?$"
+    - "^rg(?:\\s+.*)?$"
+    - "^grep(?:\\s+.*)?$"
+    - "^find(?:\\s+.*)?$"
+    - "^git\\s+(?:status|show|diff|log|rev-parse|ls-files)(?:\\s+.*)?$"
+  command_timeout: 30
+  max_total_context_chars: 10000
+  max_command_output_chars: 10000
