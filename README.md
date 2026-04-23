@@ -21,7 +21,7 @@ Quickstart-репозиторий с готовой конфигурацией [
 - **Context-режим** — дополнительный сбор контекста перед ревью
 - **Agent-режим** — выполнение команд для самостоятельного сбора контекста (опционально)
 
-Подробная документация оригинального проекта: [github.com/Nikita-Filonov/ai-review](https://github.com/Nikita-Filonov/ai-review)
+Подробная документация оригинального проекта: [github.com/Nikita-Filonov/ai-review](https://github.com/Nikita-Filonov/ai-review/tree/main/docs)
 
 ---
 
@@ -71,7 +71,7 @@ ai-review/
 | `AI_REVIEW_API_TOKEN` | API-ключ провайдера |
 | `AI_REVIEW_MODEL` | Имя модели, например `anthropic/claude-sonnet-4.5` |
 
-> Подробнее о поддерживаемых провайдерах и переменных окружения: [документация ai-review](https://github.com/Nikita-Filonov/ai-review)
+> Подробнее о поддерживаемых провайдерах и переменных окружения: [документация ai-review](https://github.com/Nikita-Filonov/ai-review/tree/main/docs/ci)
 
 ### 4. Запустите ревью
 
@@ -102,7 +102,7 @@ ai-review/
 
 Артефакты (логи запросов к LLM и ответы VCS) сохраняются на 36 часов в папку `build/ai-review/`.
 
-> Описание всех команд `ai-review`: [документация ai-review](https://github.com/Nikita-Filonov/ai-review)
+> Описание всех команд `ai-review`: [документация ai-review](https://github.com/Nikita-Filonov/ai-review/tree/main/docs/cli)
 
 ### `.ai-review-ones.yaml`
 
@@ -139,7 +139,7 @@ ai-review/
 
 Актуальные цены: [openai.com/api/pricing](https://openai.com/api/pricing), [anthropic.com/pricing](https://www.anthropic.com/pricing), [openrouter.ai](https://openrouter.ai)
 
-> Формат файла описан в [документации ai-review](https://github.com/Nikita-Filonov/ai-review)
+> Расширенный файл цен есть в [оригинальном репозитории](https://github.com/Nikita-Filonov/ai-review/blob/main/ai_review/resources/pricing.yaml)
 
 ---
 
@@ -166,7 +166,7 @@ ai-review/
 
 - **`inline.md`** — правила ревью документации: проверка орфографии, пунктуации, терминологии 1С, логической связности
 
-> Как создавать и подключать собственные промпты: [документация ai-review](https://github.com/Nikita-Filonov/ai-review)
+> Как создавать и подключать собственные промпты: [документация ai-review](https://github.com/Nikita-Filonov/ai-review/tree/main/docs/prompts)
 
 ---
 
